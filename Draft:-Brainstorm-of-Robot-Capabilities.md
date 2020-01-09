@@ -4,7 +4,8 @@ Document objective: at a minimum identify the critical requirements, dependency 
 
 ## Autonomous strategy
 - Delay start to shooting to allow alliance partner to go first
-- N-ball auto 
+- N-ball auto and assignment of where to fetch the balls from
+- End-auto robot placement on the field
 
 ## Control Panel & Rotation Controls
 - Detect and report on Shield Generation state readiness and activation
@@ -13,20 +14,27 @@ Document objective: at a minimum identify the critical requirements, dependency 
 - High confidence readings of Control Panel and its rotation
   - Driver camera, vision, or color sensor to read and report on color states
   - Off-robot color calibration support to increase confidence levels -- calibration inputs provided via dashboard, network tables, ...
-  - Reporting of rotation counts
-  - Optimization of rotation to turn to the required color (left or right controls for rotation)
+  - Rotation Control and reporting of rotation counts (min 3 but no more than 5) complete revolution in the same direction
+  - Optimization of Position Control -- rotation to turn to the required color alignment (left or right controls for rotation)for sensor activation (min 5 secs)
 
 ## Driver optimization
 - Shooting — when does the robot shoot and how to alert the driver of target acquiring
     - Vision & auto-aim
     - Driver camera
     - Others?
-- Auto-steering support for driving under the Control Panel
+- Auto-steering support for driving under the Control Panel -- Trench Run
     - Wall following via sensor support to enable high speed driving
     - ?
 - Visual signals to help aid Driver during the game
     - Visual feedback on the dashboard
     - Robot bling feedback
+
+## Alliance Coordination Support
+- Climbing instructions for alliance communication
+    - Given robot weights, who should climb where for leveled hanging (rung is within 8 degrees of horizontal)
+
+## Climber
+- Driver camera to help aid positioning of the robot for climb 
 
 ## Pit maintenance optimization
 - Tuning process or test process at the pit to ensure turret/shooter auto-aim working as designed after any mechanical updates 
