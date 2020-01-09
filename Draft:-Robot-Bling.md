@@ -15,3 +15,4 @@ Note: this is a brainstorm list, we need to review & prioritize.
 - Vision target acquired
 - Intake/indexer fully loaded
 - Automatic control to turn off bling -- to minimize potential interference, such as Control Panel color reading 
+- Climb victory bling
