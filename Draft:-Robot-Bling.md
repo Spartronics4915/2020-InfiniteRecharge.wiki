@@ -2,6 +2,11 @@
 
 Document objective: compile requirements and prioritized work objective for robot bling.
 
+## WPILib and Addressable LEDs
+Refer to WPILib documentation for configuring addressable LEDs and recommended practice for setting LED data. 
+[WPILib Addressable LEDs Documentation](https://docs.wpilib.org/en/latest/docs/software/actuators/addressable-leds.html)
+
+
 ## Why Robot Bling?
 Robot bling is not only entertaining but can be a useful tool during matches as a visual indicator to the driver for critical information.
 
