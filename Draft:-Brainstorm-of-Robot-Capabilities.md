@@ -4,6 +4,7 @@ Document objective: at a minimum identify the critical requirements, dependency 
 
 ## Autonomous strategy
 - Delay start to shooting to allow alliance partner to go first
+- Auto shooting directly from start location 
 - N-ball auto and assignment of where to fetch the balls from
 - End-auto robot placement on the field
 
