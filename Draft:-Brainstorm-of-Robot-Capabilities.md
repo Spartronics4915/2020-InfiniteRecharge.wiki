@@ -30,28 +30,14 @@ Document objective: at a minimum identify the critical requirements, dependency 
 
 ## Pit maintenance optimization
 - Tuning process or test process at the pit to ensure turret/shooter auto-aim working as designed after any mechanical updates 
-- 
+- ?
 
 ## Programming/driver control solution for known issues:
-- power cell stickiness
+- power cell stickiness during intake/indexing
+- monitoring of network bandwidth for camera+vision
 
 ## Driver Station
 TBD -- sync w/ electronics team as well
-
-## Vision + Driver Camera
-. Driver cameras are ready for test drive
-	- dashboard integration
-	- temporary mounting on robot: mechanical + electronics
-	- related documentation for driver notebook drafted for review (configuration, troubleshooting)
-	- next steps for optimization and work prioritized
-2. Auto-aiming test bed/prototype 
-	- turret mounted camera w/ raw calculation output
-	- APIs to feed into the turret subsystem
-	- approach to test performance & tolerance assumptions 
-3. Control panel rotation w/ vision assist
-	- reporting of color from vision system w/ some confidence 
-	- display the color seen on dashboard and maybe robot bling 
-	- off-robot color tuning process to increase confidence
 
 ## Vision+Driver Camera
 1. Vision Camera (Mounted ON the rotating turret)
