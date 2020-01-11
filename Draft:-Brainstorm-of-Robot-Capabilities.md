@@ -26,6 +26,8 @@ Document objective: at a minimum identify the critical requirements, dependency 
 - Auto-steering support for driving under the Control Panel -- Trench Run
     - Wall following via sensor support to enable high speed driving
     - ?
+- Control Panel alignment 
+    - Sensor to align the actuator in the center of the control panel to manipulate color wheel
 - Visual signals to help aid Driver during the game
     - Visual feedback on the dashboard
     - Robot bling feedback
