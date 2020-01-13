@@ -2,7 +2,7 @@
 
 ## Milestones
 
-* [first light](https://drive.google.com/a/bisd303.org/file/d/1PxC_cGMS_o0JYxi8JmYMZuKdLmyCX-KP/view?usp=drivesdk
+* [first light](https://drive.google.com/a/bisd303.org/file/d/1PxC_cGMS_o0JYxi8JmYMZuKdLmyCX-KP/view?usp=drivesdk)
 
 ## References
 
