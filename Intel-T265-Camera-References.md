@@ -7,7 +7,8 @@
 ## References
 
 * [2020 discussion thread](https://groups.google.com/forum/#!topic/spartronics-4915-programming/HNEqlkhBGhc)
-* [extrinsic calibration for odometry](https://github.com/IntelRealSense/librealsense/blob/development/doc/t265.md#extrinsic-calibration-for-wheeled-odometry-examples)
+* [T265 Doc](https://github.com/IntelRealSense/librealsense/blob/development/doc/t265.md)
+    * [extrinsic calibration for odometry](https://github.com/IntelRealSense/librealsense/blob/development/doc/t265.md#extrinsic-calibration-for-wheeled-odometry-examples)
 * [visual odometry with opencv](https://avisingh599.github.io/vision/monocular-vo)
 
 
