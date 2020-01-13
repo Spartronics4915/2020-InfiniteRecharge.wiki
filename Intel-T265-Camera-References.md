@@ -9,8 +9,7 @@
 * [2020 discussion thread](https://groups.google.com/forum/#!topic/spartronics-4915-programming/HNEqlkhBGhc)
 * [librealsense github]()
   * [T265 Doc](https://github.com/IntelRealSense/librealsense/blob/development/doc/t265.md)
-    * [extrinsic calibration for odometry]
-(https://github.com/IntelRealSense/librealsense/blob/development/doc/t265.md#extrinsic-calibration-for-wheeled-odometry-examples)
+    * [extrinsic calibration for odometry(https://github.com/IntelRealSense/librealsense/blob/development/doc/t265.md#extrinsic-calibration-for-wheeled-odometry-examples)
   * examples
     * [pose prediction](https://github.com/IntelRealSense/librealsense/blob/development/examples/pose-predict/rs-pose-predict.cpp)
 * [visual odometry with opencv](https://avisingh599.github.io/vision/monocular-vo)
