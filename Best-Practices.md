@@ -28,7 +28,7 @@ After you request review on your pull request, the person reviewing will either 
 - Public methods within subsystems should be in camelCase, short, and unambiguous. (ex. the Climber subsystem currently contains `extend()`, `retract()`, `winch()`, and `stop()`)
 - Those API methods should be low-level enough to only do a specific functionality, but not low enough to encourage code duplication.
     - For example, a `spin(double speed)` method is a **bad idea** for a subsystem - multiple commands will have to set the same value, making modifications difficult. An `intake()`, `reverse()`, and `stop()` methods are much better, as speeds other than the intake and reverse speed won't be used. 
-    - Along the same vein, an `unjam()` method is inappropriate for the subsystem. Unjamming an intake would consist of rapidly reversing and unreversing it, while measuring the voltage drop. A command is better suited for the purpose.
+    - Along the same vein, an `unjam()` method is also inappropriate. Unjamming an intake would consist of rapidly reversing and unreversing it, while measuring the voltage drop. A command is better suited for the purpose.
 - A general-functionality `stop()` method is often useful (not required - but strongly recommended).
 - Accessors (a method that exposes a sensor or another private field) should start with `get`, ex. `getWinchVoltage()`.
 - `logInitialized()` should be used, alongside a `try/catch` statement, to report the state of initialization in the constructor and fail gracefully if any hardware is missing.
@@ -48,6 +48,7 @@ Logging is a very helpful way to diagnose the behavior of your system. Since som
 * Logging successful construction, initiation and completion conditions is very helpful for on-the-field diagnoses and since these events are occasional, they don't represent any bandwidth
 
 ### SmartDashboard
+
 SmartDashboard is a simple and powerful tool to communicate bidirectionally between driver station, roborio and coprocessors like jetson and raspi.  As with logging, SmartDashboard traffic consumes bandwidth and when overused can negatively impact robot performance.  Some bandwidth-heavy dashboard state is deemed valuable enough to remain active during competition.  IMU Heading and Drive Odometry may fall into this category.  Since SmartDashboard entries aren't guaranteed to be visible to driverstation, we must remain vigilant and ensure that only the desired traffic is generated.
 
 * If you are developing a subsystem, please use these methods: `dashboardPutString()`, `dashboardPutNumber()` and `dashboardPutBoolean()` since they prepend the subsytem name following a convenient convention.  
