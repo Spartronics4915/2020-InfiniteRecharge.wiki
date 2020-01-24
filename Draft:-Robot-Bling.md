@@ -21,3 +21,13 @@ Note: this is a brainstorm list, we need to review & prioritize.
 - Intake/indexer fully loaded
 - Automatic control to turn off bling -- to minimize potential interference, such as Control Panel color reading 
 - Climb victory bling
+
+### Draft: Robot+Bling States and Events
+This is a rough start to outlining different states and transitions for bling integration with robot code. 
+![robot+bling states](https://github.com/Spartronics4915/BlingDemoSystem/blob/master/Bling-Samples/example-bling-states.png)
+
+Once finalized, write up a short requirements for each bling state. Example:
+#### PoweredOn
+- Triggered by disabledInit() event
+- Animation pattern matches the robot signal light at disabledInit() == solid ORANGE
+- At start of robot code, it will move to the default animation
