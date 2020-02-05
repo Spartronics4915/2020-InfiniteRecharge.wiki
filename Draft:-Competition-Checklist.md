@@ -15,3 +15,5 @@
 - [ ] Plug the driver station into the FMS (the match can't start otherwise)
 - [ ] Verify the Joysticks are plugged in and ordered properly.
 - [ ] Select the proper game mode
+### Vision
+- [ ] 
