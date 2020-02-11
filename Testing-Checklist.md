@@ -1,5 +1,4 @@
-# Competition Checklist
-## Control Panel Spinner
+# Control Panel Spinner
  1. Press the lifting button.
  2. Press the spin to color button.
  3. Press the spin for number of color rotations button.
