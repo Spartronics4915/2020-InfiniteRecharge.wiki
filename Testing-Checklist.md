@@ -1,7 +1,8 @@
 Background: This checklist is mostly focused on the system-level integration and testing needs reflected from on-the-field robot performance and driver needs. Assumption is that each subsystem will verify their operations at a granular level (such as intake start/stop intake motors) which is not covered here. 
 
 ### Priorities: from the driver perspective
- 1. Trench run and control panel alignment --> determine the ultrasonic sensor requirement  
+ 1. Trench run and control panel alignment --> determine the ultrasonic sensor requirement
+ 2. For Control Panel rotations and positioning --> discuss the human + robot process -- while the robot can handle the rotations, driver team are responsible for alignment and verification that task is complete via FMS lights at the color panel. This could be a visual task taken on by the human player
 
 ### Autonomous
  0. Verify Dashboard displays the Autonomous paths + Alliance color
@@ -34,6 +35,7 @@ Background: This checklist is mostly focused on the system-level integration and
 
 ### Control Panel Spinner
 Important: Use driver station to specify FMS colors for testing
+Question: Is there any dashboard updates to indicate task completion (akin of FMS lights) or camera view for the driver?
  0. Verify the motors and sensors are operational
   - Verify motors and encoders are spinning in the expected direction
   - Verify the limit switch and optical flag's values aren't reversed.
