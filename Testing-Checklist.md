@@ -1,14 +1,24 @@
+Background: This checklist is mostly focused on the system-level integration and testing needs reflected from on-the-field robot performance and driver needs. Assumption is that each subsystem will verify their operations at a granular level (such as intake start/stop intake motors) which is not covered here. 
+
+### Priorities: from the driver perspective
+ 1. Trench run and control panel alignment --> determine the ultrasonic sensor requirement  
+
 ### Autonomous
  0. Verify Dashboard displays the Autonomous paths + Alliance color
  1. For all autonomous paths
    - Test auto path + shooting 5 balls
    - If exists, test picking up additional balls + shoot
 
-### Vision
+### Vision + Driver Cameras
+ 0. For all cameras, verify Vision+Dashboard integration
+ 1. For driver cameras verify ... ?such as switching back/forward?
+ 2. For vision camera verify
+   - Dashboard support w/ target-in-range visual
+   - Turret integration
 
-### Launching Fuel Cells
+### Launching Fuel Cells -- this includes Launcher (turret+hood) and Indexer operations
 
-### Harvesting Fuel Cells -- this includes intake to indexer operations
+### Harvesting Fuel Cells -- this includes Intake to Indexer operations
  0. Verify the motors and sensors are operational
    - Verify the motors and encoders are spinning in the expected direction
    - Verify the distance traveled for spinning a single index
@@ -39,7 +49,7 @@ Important: Use driver station to specify FMS colors for testing
  4. Press the spin for number of rotations button.
   - Test happy path -- 
   - Test interrupts -- what happens if driver presses the 'rotation' button a 2nd time?
-    - (@binnur) Rotations should queue when the driver presses the 'rotation' button multiple times.
+    - (@binnur) Rotations should queue when the driver presses the 'rotation' button multiple times. --> @j-james, is that mean FMS will count more than 5 rotations, which will reset the rotation count to 0?
   - Test the automatic control panel color rotation button
     - Verify the panel rotator lifts properly
     - Verify the panel rotator doesn't accidentally spin the wheel when lowering
@@ -51,7 +61,7 @@ Important: Use driver station to specify FMS colors for testing
      - (@binnur) As of Tuesday, this still needs to be implemented (we've been prioritizing tests)
    - Centrally align the robot under the control panel for sensor readings
      - (@binnur) this functionality was axed because hardware ppl don't have time to mount the ultrasonic sensors before bag day
-     - A question is, do we need that functionality? (Mounting brackets are CADded, but not printed)
+     - A question is, do we need that functionality? (Mounting brackets are CADded, but not printed) --> @j-james, I added a 'priority' section at the top. This is a great question for our driver as it impacts both control panel alignment and fast speed trench runs.
 
 ### Climber
 0. Check that the motors are operational
