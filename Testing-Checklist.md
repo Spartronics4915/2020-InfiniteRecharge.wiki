@@ -14,12 +14,15 @@ These items are from the driver perspective.
  - [ ] High-speed trench run and control panel alignment
     - [ ] Driver controls for auto-steering support -- Q: is there a need for ultrasonic sensor?
     - [ ] For Control Panel alignment, additionally robot slows down/stops when control panel mechanism is actuated
+
  - [ ] Control Panel rotations and positioning feedback to drivers
     - [ ] Verify that while control panel mechanism is actuated robot acceleration/speed is reduced
     - [ ] While the robot can handle the rotations, driver team is responsible for alignment and verification that task is complete. This includes accurately aligning w/ Control Panel for color sensor operation, and acknowledging when the task is completed which is announced via the Control Panel lights.
       - [ ] Verify that the driver camera supports aligning the robot with the Control Panel
       - [ ] Verify that the driver camera supports visual feedback on the Control Panel lights
       - [ ] Verify that the driver camera supports visual feedback on Control Panel rotations+alignment
+    - [ ] Q: When Control Panel tasks completed and time to lower the mechanism, should the robot backoff automatically from the Control Panel?
+
  - [ ] Test drive fuel ball intake process
     - [ ] Validate that the driver camera aids the fuel ball detection+intake
     - [ ] Validate IF there is a need to update the intake design for more efficient harvesting
@@ -48,7 +51,6 @@ This includes Launcher (turret+hood) and Indexer operations.
 
 ### Harvesting Fuel Cells
 This includes Intake to Indexer operations.
-
 
  - [ ] Verify Dashboard controls+information
    - [ ] Q: Is there a *ball count* status on the Dashboard? If so make sure the applicable autonomous modes sets up the defaults
@@ -94,36 +96,41 @@ This includes Intake to Indexer operations.
  - [ ] Q: Once the system operation is verified, decide IF any speed optimizations are required for better cycle times --> mostly relevant for autonomous operations w/ > 5 ball shoot
 
 ### Control Panel Spinner
-Important: Use driver station to specify FMS colors for testing
-Question: Is there any dashboard updates to indicate task completion (akin of FMS lights) or camera view for the driver?
- 0. Verify the motors and sensors are operational
-  - Verify motors and encoders are spinning in the expected direction
-  - Verify the limit switch and optical flag's values aren't reversed.
- 1. Press the lifting/raise button.
-  - If implemented safety, verify robot slows or stops prior to lifting
- 2. Press the lower button.
-  - Can the mechanism lower while under the control panel?
- 3. Press the spin to color button. For all 4 colors (red, blue, green, yellow)
-  - Use driver station to specify FMS color
-  - Verify dashboard displays the FMS color
-  - Verify the panel color positions correctly
-  - Is there room for error when we back away?
- 4. Press the spin for number of rotations button.
-  - Test happy path -- 
-  - Test interrupts -- what happens if driver presses the 'rotation' button a 2nd time?
-    - (@binnur) Rotations should queue when the driver presses the 'rotation' button multiple times. --> @j-james, is that mean FMS will count more than 5 rotations, which will reset the rotation count to 0?
-  - Test the automatic control panel color rotation button
-    - Verify the panel rotator lifts properly
-    - Verify the panel rotator doesn't accidentally spin the wheel when lowering
-  - Test the automatic control panel wheel rotation button
-    - Above questions?
-    - Does the panel rotator spin the correct number of rotations (it's implemented differently)
- 5. Driver test for robot+control panel alignment
-   - Reduce driving speed (or stop) before raising the mechanism
-     - (@binnur) As of Tuesday, this still needs to be implemented (we've been prioritizing tests)
-   - Centrally align the robot under the control panel for sensor readings
-     - (@binnur) this functionality was axed because hardware ppl don't have time to mount the ultrasonic sensors before bag day
-     - A question is, do we need that functionality? (Mounting brackets are CADded, but not printed) --> @j-james, I added a 'priority' section at the top. This is a great question for our driver as it impacts both control panel alignment and fast speed trench runs.
+Important notes: 
+  * Use driver station to specify FMS colors for testing
+  * Q: Assumption is that panel rotator is raised and motor is stopped but touching the physical Control Panel in order to start the rotation commands.
+  * Note, [Priorities](#priorities) section highlights the following driver input that is required: 
+      * For safety: Reduce driving speed (or stop) before raising the mechanism
+      * Centrally align the robot under the control panel for sensor readings
+
+- [ ] Verify Dashboard controls+information
+   - [ ] Q: Is there a 'FMS Color' notification on the Dashboard? If so verify readability
+   - [ ] Q: Is there a task status information on the Dashboard? If so verify task completion for rotations and positioning
+
+ - [ ] Verify the motors and sensors are operational
+   - [ ] Verify motors ~and encoders~ are spinning in the expected direction
+   - [ ] Verify the limit switch/optical flag's values aren't reversed
+   - [ ] Verify color sensor is operational
+ 
+ - [ ] Press the lifting/raise button
+   - [ ] If implemented safety, verify robot slows or stops prior to lifting during teleop 
+
+ - [ ] Press the lower button
+   - [ ] Q: Can the mechanism lower while under the control panel? Is there a safety to prevent it?
+   - [ ] Verify the panel rotator doesn't accidentally spin the wheel when lowering --> Q: does the 'lowering' action first move the robot backwards for some set amount?
+
+ - [ ] Press the spin to color button. For all 4 colors (red, blue, green, yellow)
+   - [ ] Verify dashboard displays the FMS color
+   - [ ] Verify the panel color positions correctly
+   - [ ] Q: IF there is a Dashboard 'success' notification on task completion, verify correctness 
+   - [ ] Q: Agree w/ driver on when to move away from control panel: is there room for error when we back away? --> assumption is robot would back off ONLY when the task is completed as stated by the FMS color or if there is a tactical/strategic need (ex. malfunction, or time to climb, ...)
+   - [ ] Q: Test interrupts, what happens if driver presses a button requiring the control panel subsystem?
+
+ - [ ] Press the spin for number of rotations button --> expected 4 full rotations
+   - [ ] Test the automatic control panel color rotation button, i.e. happy path of 4 rotations
+   - [ ] Q: IF there is a Dashboard 'success' notification on task completion, verify correctness
+   - [ ] Q: Test interrupts: what happens if driver presses the 'rotation' button a 2nd time?
+     - (@binnur) Rotations should queue when the driver presses the 'rotation' button multiple times. --> @j-james, is that mean FMS will count more than 5 rotations, which will reset the rotation count to 0?
 
 ### Climber
 0. Check that the motors are operational
