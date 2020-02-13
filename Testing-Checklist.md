@@ -1,34 +1,43 @@
 Background: This checklist is mostly focused on the system-level integration and testing needs reflected from on-the-field robot performance and driver needs. Assumption is that each subsystem will verify their operations at a granular level (such as intake start/stop intake motors) which is not covered here. 
 
 ### Priorities: from the driver perspective
- 1. Trench run and control panel alignment --> determine the ultrasonic sensor requirement
- 2. For Control Panel rotations and positioning --> discuss the human + robot process -- while the robot can handle the rotations, driver team are responsible for alignment and verification that task is complete via FMS lights at the color panel. This could be a visual task taken on by the human player
+ - [ ] High-speed trench run and control panel alignment
+    - Driver controls for auto-steering support -- Q: is there a need for ultrasonic sensor?
+ - [ ] Control Panel rotations and positioning feedback to drivers
+    - While the robot can handle the rotations, driver team is responsible for alignment and verification that task is complete. This includes accurately aligning w/ Control Panel for color sensor operation, and acknowledging when the task is completed which is announced via the Control Panel lights.
 
 ### Autonomous
- 0. Verify Dashboard displays the Autonomous paths + Alliance color
- 1. For all autonomous paths
-   - Test auto path + shooting 5 balls
-   - If exists, test picking up additional balls + shoot
+ - [ ] Verify Dashboard displays the Autonomous paths + Alliance color and selectable
+ - [ ] For all autonomous paths:
+    - Test auto path + shooting 5 balls
+    - If exists, test picking up additional balls + shoot
 
 ### Vision + Driver Cameras
- 0. For all cameras, verify Vision+Dashboard integration
- 1. For driver cameras verify ... ?such as switching back/forward?
- 2. For vision camera verify
-   - Dashboard support w/ target-in-range visual
-   - Turret integration
+ - [ ] For all cameras, verify Vision+Dashboard integration
+ - [ ] For driver cameras verify:
+    - Manual and auto switching off the driver camera during teleOp --> Q: is driver camera switchable?
+ - [ ] For vision camera verify
+    - Dashboard support that shows **target-in-range** visual
+    - Q: anything else?
 
 ### Launching Fuel Cells -- this includes Launcher (turret+hood) and Indexer operations
 
 ### Harvesting Fuel Cells -- this includes Intake to Indexer operations
- 0. Verify the motors and sensors are operational
+ - Verify Dashboard controls+information
+   - Q: Is there a *ball count* status on the Dashboard? If so make sure the applicable autonomous modes sets up the defaults
+   - Q: If there is *ball stuck* notification on the Dashboard, check the driver readability of the notification
+
+ - [ ] Verify the motors and sensors are operational
    - Verify the motors and encoders are spinning in the expected direction
    - Verify the distance traveled for spinning a single index
    - Verify that the ball held sensor is positioned for holding balls
-   - Verify indexer's ball sense sensor is sensing ball in/empty 
- 1. Test Intake
-   - Press Intake start/stop buttons
+   - Verify indexer's ball sense sensor is sensing ball in/empty conditions
+   - Verify *reset* operation correctly aligns the indexer position
+   - Verify *robotInit()* resets the physical hw to required setup --> Q: is there an algorithmic dependency on how the indexer is positioned at startup?
+
+ - [ ] Test Intake
    - Intake a single ball and verify ball is held
-   - Test 'fuel ball stuck' mode for releasing a ball
+   - Test *fuel ball stuck* mode for releasing a ball
    - If there are Dashboard indicators for ball count -- verify it is correct
  2. Test Indexer
    - Verify indexer reliably turns by quarters
