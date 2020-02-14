@@ -28,6 +28,19 @@ These items are from the driver perspective.
     - [ ] Validate IF there is a need to update the intake design for more efficient harvesting
     - [ ] Validate stored fuel cells/balls do not interfere with Climber
 
+ - [ ] Test drive automatic and ?manual? launch process
+    - [ ] Validate the use of Dashboard visuals to show **target-in-range**
+    - [ ] Q: Is there a **Launch Mode** that indicates IF automatic launch is on/off mode? And, is that mode shown on the Dashboard? -- assumption is that there maybe times where it is strategic to control when to shoot
+
+ - [ ] Climber
+    - [ ] Validate driver camera to aid in robot positioning and hooking the Climber
+    - [ ] Can the climber mechanism support the robot?
+      - [ ] Verify that the hook doesn't slip
+      - [ ] (Not sure what this means, pls clarify) Does our reliability depend on our height from the ground?
+    - [ ] Which is more reliable, the automatic or manual raise / lower?
+      - [ ] How likely is it that we hook onto the wrong height?
+    - [ ] How is the durability of the climb system?
+      - [ ] If we run into the hanging bar, is the climber okay?
 ### Dashboard
  - [ ] Dashboard subsystem capabilities are sprinkled into the rest of the document. Q: Is it useful to restate them here?
  - [ ] Q: What are the system diagnostics at a glance?
@@ -47,7 +60,33 @@ These items are from the driver perspective.
     - Q: anything else?
 
 ### Launching Fuel Cells
-This includes Launcher (turret+hood) and Indexer operations.
+This includes Launcher (turret+hood) and Indexer operations. Note: Vision is required for accurate shooting. However, this section *assumes* life is grand :metal:.  
+
+ - [ ] Verify Dashboard controls+information
+   - [ ] Verify the ball count correctly reflects the number of balls the robot is holding after each launch
+   - [ ] Verify **target-in-range** is displayed correctly
+   - [ ] Q: If there is a **auto launch mode** -- the launch status is correctly displayed
+
+ - [ ] Verify the motors and sensors are operational
+   - [ ] Turret motor and encoder operational -- hard limits are obeyed
+   - [ ] Launcher hood and encoder is operational -- hard limits are obeyed
+   - [ ] Indexer's launcher ball is operational and spins as expected
+   - [ ] Q: if there is a **reset()** method, it resets as expected, including encoder values
+   - [ ] Q: what should be the Launcher (turret+hood) physical position @ **robotInit()** --> are they autonomous position dependent?
+
+ - [ ] Test Launcher controls -- automatic tracking and launch
+   - [ ] For # of balls in the system, verify that:
+     - [ ] Launcher coordinates and moves itself to the launch coordinates and shoots
+     - [ ] Indexer rotates the spinner accordingly and positions the next ball for launching
+     - [ ] If there are 5 balls, Indexer moves the 5th ball from ball held position accordingly
+   - [ ] Q: What is the expected behavior if Launcher is interrupted? I assume it'd turn off 'auto launcher mode'
+ 
+ - [ ] Q: is there a manual mode for launch? If so add: Test Launcher controls -- manual tracking and launch 
+
+ - [ ] Q: Is there a check for *stall current* to determine if ball is stuck? If so it should notify driver on the Dashboard and do what to unstuck itself?
+
+ - [ ] Q: Once the system operation is verified, decide If/how any speed optimizations are required for better cycle times
+
 
 ### Harvesting Fuel Cells
 This includes Intake to Indexer operations.
@@ -133,16 +172,24 @@ Important notes:
      - (@binnur) Rotations should queue when the driver presses the 'rotation' button multiple times. --> @j-james, is that mean FMS will count more than 5 rotations, which will reset the rotation count to 0?
 
 ### Climber
-0. Check that the motors are operational
-- Verify that the lightsaber motor extends / retracts in the right direction
-- Verify the winch winch in the right direction? 
-- Our code relies on detecting the winch stalling. Does that work?
-1. Can the climber mechanism support the robot?
-- Verify that the hook doesn't slip
-- Does our reliability depend on our height from the ground?
-2. Which is more reliable, the automatic or manual raise / lower?
-- How likely is it that we hook onto the wrong height?
-3. How is the durability of the climb system?
-- If we run into the hanging bar, is the climber okay?
-- Verify that the hook properly detaches from the lightsaber
-- Verify that running the extend command for too long won't break the lightsaber
+Important notes: 
+  * Climber operations assume visual inspection/control by driver to 1) place the robot for climbing; 2) extend the lightsaber to right height
+
+ - [ ] Verify Dashboard controls+information
+   - [ ] Q: What information is shared on the dashboard? Stall current detection? 
+
+ - [ ] Check that the motors are operational
+   - [ ] Verify that the lightsaber motor extends / retracts in the right direction
+   - [ ] Verify the winch winch in the right direction? 
+   - [ ] Verify stall current detected to start winching
+   - [ ] Verify that running the extend command for too long won't break the lightsaber
+   - [ ] Verify that the hook properly detaches from the lightsaber
+
+
+  - [ ] Verify the Climb action + buttons
+    - [ ] For each supported automatic button (min and max), test
+      - [ ] Lightsaber moves to the desired height and hook properly detaches from the lightsaber
+      - [ ] Climber automatically starts winching when stall current detected 
+    - [ ] Test manual extend and Climb operation
+      - [ ] Driver controls the Lightsaber height and hook properly detaches from the lightsaber
+      - [ ] Climber automatically starts winching when stall current detected 
