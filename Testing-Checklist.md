@@ -3,10 +3,10 @@ Background: This checklist is mostly focused on the system-level integration and
 - [Priorities](#Priorities)
 - [Dashboard](#Dashboard)
 - [Autonomous](#Autonomous)
-- [Vision + Driver Cameras](vision--driver-cameras)
-- [Launching Fuel Cells](launching--fuel-cells)
-- [Harvesting Fuel Cells](harvesting--fuel-cells)
-- [Control Panel Spinner](control--panel-spinner)
+- [Vision + Driver Cameras](#vision--driver-cameras)
+- [Launching Fuel Cells](#launching--fuel-cells)
+- [Harvesting Fuel Cells](#harvesting--fuel-cells)
+- [Control Panel Spinner](#control--panel-spinner)
 - [Climber](#climber)
 
 ### Priorities
