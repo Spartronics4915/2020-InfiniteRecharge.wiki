@@ -1,6 +1,12 @@
+### Before Competition Day
+- [ ] Verify/update the FWs as required by the inspection sheet
+
 ### Packing List
 - [ ] (Long) Ethernet cable
 - [ ] Male USB-A to B cable for the RoboRIO
+- [ ] Power strip for programmers
+- [ ] Q: Backup radio?
+- [ ] Q: Backup Vision system parts in case of a break?
 
 ### Before the Matches
 - [ ] Flash competition radio and install on the robot
