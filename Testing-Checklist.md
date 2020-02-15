@@ -63,10 +63,11 @@ These items are from the driver perspective.
     - [ ] Switching between 3 drivers cameras is operational
       - Q: In what order should the 3 cameras be switched?
       - Q: Should the driver be given more direct control of the cameras (I.E: I want 'up' camera now, ect.)
- - [ ] For vision camera verify.
+    - [ ] Bitrate for each individual stream is less than `4Mbit/s` (assuming `lazycleanup` is set to false)
+ - [ ] For vision camera verify. 
     - [ ] Dashboard indicator showing boolean **target-in-range** visual.
     - [ ] Vision 'status' networktables key is responsive to target acquisition. (`Vision/State/<state>` (string))
-    - [ ] Vision target delivery key (`Vision/Target/Result/<result> (double array of `x,y,z,t`) ) can be read by robotCode.
+    - [ ] Vision target delivery key (`Vision/Target/Result/<result>` (double array of `((x,y,z),t)`) ) can be read by robotCode.
     - [ ] Vision light ring **relay** is operational. (likely simple button test)
       - Nb: The relay will be left 'on' during the match, but it is worthwhile to test its functionality.
     - [ ] Vision code can read `robotState` timestamp.
