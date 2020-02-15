@@ -41,6 +41,8 @@ These items are from the driver perspective.
       - [ ] How likely is it that we hook onto the wrong height?
     - [ ] How is the durability of the climb system?
       - [ ] If we run into the hanging bar, is the climber okay?
+    - [ ] Does the climber run at the correct speed?
+
 ### Dashboard
  - [ ] Dashboard subsystem capabilities are sprinkled into the rest of the document. Q: Is it useful to restate them here?
  - [ ] Q: What are the system diagnostics at a glance?
