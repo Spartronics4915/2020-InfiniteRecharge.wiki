@@ -54,12 +54,23 @@ These items are from the driver perspective.
     - [ ] If exists, test picking up additional balls + shoot
 
 ### Vision + Driver Cameras
- - [ ] For all cameras, verify Vision+Dashboard integration
+ - [ ] For all drive cameras, verify proper networking handshakes
+    - [ ] Test front drive camera on 10.49.15.11:5805
+    - [ ] Test back drive camera on 10.49.15.12:5805
+    - [ ] Test up drive camera on 10.49.15.13:5805
  - [ ] For driver cameras verify:
-    - Manual and auto switching off the driver camera during teleOp --> Q: is driver camera switchable?
- - [ ] For vision camera verify
-    - Dashboard support that shows **target-in-range** visual
-    - Q: anything else?
+    - [ ] Manual and auto switching off the driver camera during teleOp 
+    - [ ] Switching between 3 drivers cameras is operational
+      - Q: In what order should the 3 cameras be switched?
+      - Q: Should the driver be given more direct control of the cameras (I.E: I want 'up' camera now, ect.)
+ - [ ] For vision camera verify.
+    - [ ] Dashboard indicator showing boolean **target-in-range** visual.
+    - [ ] Vision 'status' networktables key is responsive to target acquisition. (`Vision/State/<state>` (string))
+    - [ ] Vision target delivery key (`Vision/Target/Result/<result> (double array of `x,y,z,t`) ) can be read by robotCode.
+    - [ ] Vision light ring **relay** is operational. (likely simple button test)
+      - Nb: The relay will be left 'on' during the match, but it is worthwhile to test its functionality.
+    - [ ] Vision code can read `robotState` timestamp.
+    - [ ] 
 
 ### Launching Fuel Cells
 This includes Launcher (turret+hood) and Indexer operations. Note: Vision is required for accurate shooting. However, this section *assumes* life is grand :metal:.  
