@@ -71,7 +71,7 @@ These items are from the driver perspective.
     - [ ] Vision light ring **relay** is operational. (likely simple button test)
       - Nb: The relay will be left 'on' during the match, but it is worthwhile to test its functionality.
     - [ ] Vision code can read `robotState` timestamp.
-    - [ ] 
+    - [ ] Robot -> Turret -> Camera Measurements.
 
 ### Launching Fuel Cells
 This includes Launcher (turret+hood) and Indexer operations. Note: Vision is required for accurate shooting. However, this section *assumes* life is grand :metal:.  
